@@ -18,7 +18,7 @@ void main() {
     final profile = PortfolioData.profile;
 
     expect(find.text(profile.name), findsWidgets);
-    expect(find.textContaining('Full-Stack Software Engineer'), findsWidgets);
+    expect(find.textContaining('Senior Flutter Engineer'), findsWidgets);
     expect(find.text('View Projects'), findsOneWidget);
     expect(find.text('Discuss Your Project'), findsOneWidget);
     expect(find.text('Download CV'), findsOneWidget);
@@ -46,7 +46,7 @@ void main() {
     expect(find.text('Connect on LinkedIn'), findsOneWidget);
   });
 
-  testWidgets('Download CV menu exposes three targeted PDFs', (tester) async {
+  testWidgets('Download CV menu exposes the two targeted PDFs', (tester) async {
     final launched = <Uri>[];
     ExternalNavigator.launch = (uri, {bool preferDownload = false}) async {
       launched.add(uri);
@@ -58,12 +58,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Download CV'));
     await tester.pumpAndSettle();
-    expect(find.text('Mobile CV (PDF)'), findsOneWidget);
-    expect(find.text('Full-Stack CV (PDF)'), findsOneWidget);
-    expect(find.text('Cybersecurity CV (PDF)'), findsOneWidget);
-    await tester.tap(find.text('Cybersecurity CV (PDF)'));
+    expect(find.text('Senior Flutter Engineer CV (PDF)'), findsOneWidget);
+    expect(find.text('Full-Stack Engineer CV (PDF)'), findsOneWidget);
+    expect(find.text('Cybersecurity CV (PDF)'), findsNothing);
+    await tester.tap(find.text('Senior Flutter Engineer CV (PDF)'));
     await tester.pumpAndSettle();
-    expect(launched.last.path, contains('Seif_Abuashour_Cybersecurity_CV.pdf'));
+    expect(launched.last.path, contains('Seif_Abuashour_CV.pdf'));
   });
   testWidgets('Discuss Your Project opens mailto for the profile email', (tester) async {
     final launched = <Uri>[];

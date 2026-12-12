@@ -14,7 +14,9 @@ void main() {
       profile.linkedInUrl,
       'https://www.linkedin.com/in/seif-abuashour-4632aa163/',
     );
+    expect(profile.title, 'Senior Flutter Engineer');
     expect(profile.cvPublicPath, 'cv/Seif_Abuashour_CV.pdf');
+    expect(profile.fullStackCvPublicPath, 'cv/Seif_Abuashour_Full_Stack_CV.pdf');
   });
 
   test('experience timeline matches verified roles and dates', () {
@@ -28,15 +30,15 @@ void main() {
     expect(byOrg['Truckin Central']!.role, 'Flutter Developer');
     expect(byOrg['Truckin Central']!.period, 'Mar 2022 – Sep 2025');
 
-    expect(byOrg['Emperor Soft']!.role, 'Team Leader');
-    expect(byOrg['Emperor Soft']!.period, '2020 – 2021');
+    expect(byOrg['Emperor Soft']!.role, 'Team Leader and Mobile Developer');
+    expect(byOrg['Emperor Soft']!.period, 'Jul 2020 – Jul 2021');
 
     expect(byOrg['Fz3a']!.role, 'Mobile Developer');
     expect(byOrg['Fz3a']!.period, '2019 – 2020');
 
-    expect(byOrg['Freelance']!.role, 'Full-Stack & Mobile Software Developer');
-    expect(byOrg['Freelance']!.period, contains('2015 – Present'));
-    expect(byOrg['Freelance']!.period.toLowerCase(), contains('intermittent'));
+    expect(byOrg['Freelance']!.role, 'Mobile and Backend Developer');
+    expect(byOrg['Freelance']!.period, contains('2018 – Present'));
+    expect(byOrg['Freelance']!.period.toLowerCase(), contains('alongside employment'));
   });
 
   test('projects avoid fake links and overclaim-free contribution wording', () {

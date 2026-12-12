@@ -1,12 +1,12 @@
 {
-  "name": "Seif Abuashour | Senior Software Engineer & Independent CTI Researcher",
+  "name": "Seif Abuashour | Senior Flutter Engineer",
   "short_name": "Seif Abuashour",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "background_color": "#1B211D",
   "theme_color": "#1B211D",
-  "description": "Full-stack and mobile engineering portfolio and independent cyber threat intelligence research.",
+  "description": "Senior Flutter Engineer portfolio: mobile apps, architecture and backend work.",
   "orientation": "any",
   "prefer_related_applications": false,
   "icons": [

@@ -178,9 +178,9 @@ class HomeSection extends StatelessWidget {
                     onSelected: (path) => _downloadCv(context, path),
                     itemBuilder: (context) => [
                       if (profile.cvPublicPath != null)
-                        PopupMenuItem(value: profile.cvPublicPath!, child: const Text('Mobile CV (PDF)')),
+                        PopupMenuItem(value: profile.cvPublicPath!, child: const Text('Senior Flutter Engineer CV (PDF)')),
                       if (profile.fullStackCvPublicPath != null)
-                        PopupMenuItem(value: profile.fullStackCvPublicPath!, child: const Text('Full-Stack CV (PDF)')),
+                        PopupMenuItem(value: profile.fullStackCvPublicPath!, child: const Text('Full-Stack Engineer CV (PDF)')),
                       if (profile.cyberCvPublicPath != null)
                         PopupMenuItem(value: profile.cyberCvPublicPath!, child: const Text('Cybersecurity CV (PDF)')),
                     ],

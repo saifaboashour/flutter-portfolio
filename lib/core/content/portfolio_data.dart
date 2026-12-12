@@ -4,45 +4,39 @@ import 'portfolio_models.dart';
 abstract final class PortfolioData {
   static const profile = PortfolioProfile(
     name: 'Seif Abuashour',
-    title: 'Senior Full-Stack Software Engineer',
-    subtitle: 'Full-Stack & Mobile Development · Independent CTI Researcher',
+    title: 'Senior Flutter Engineer',
+    subtitle: 'Mobile Architecture · iOS & Android · NestJS Backend',
     location: 'Amman, Jordan',
     email: 'saifaboashour98@gmail.com',
     githubUrl: 'https://github.com/saifaboashour',
     linkedInUrl: 'https://www.linkedin.com/in/seif-abuashour-4632aa163/',
-    // The existing downloadable PDF is the mobile-focused resume.
+    // Default download: Senior Flutter Engineer CV (text-based, ATS-readable).
     cvPublicPath: 'cv/Seif_Abuashour_CV.pdf',
-    cvDownloadFileName: 'Seif_Abuashour_CV.pdf',
+    cvDownloadFileName: 'Seif_Abuashour_Senior_Flutter_Engineer.pdf',
     fullStackCvPublicPath: 'cv/Seif_Abuashour_Full_Stack_CV.pdf',
-    cyberCvPublicPath: 'cv/Seif_Abuashour_Cybersecurity_CV.pdf',
     aboutSummary:
-        'Senior Full-Stack Software Engineer with 6+ years of broader software '
-        'development experience, specializing in Flutter while also building '
-        'web applications, backend services, and complete products. I work '
-        'with Node.js, NestJS, React, Next.js, TypeScript, and databases '
-        'including PostgreSQL, MySQL, MongoDB, and Supabase.\n\n'
-        'My projects span healthcare, transportation, booking, education, '
-        'and business tools. Alongside engineering, I build independent ' 
-        'threat intelligence pipelines, OSINT investigations, and security ' 
-        'automation labs. As a freelancer and independent developer, '
-        'I have owned architecture, frontend and backend implementation, '
-        'API integrations, deployment, and ongoing maintenance. In employed '
-        'roles I have delivered production mobile apps and collaborated '
-        'with backend teams to diagnose and resolve issues.\n\n'
-        'My independent CTI research focuses on regional threats, evidence-based analysis, and reproducible methods. '
+        'Senior Flutter Engineer with 7 years of mobile development. I built '
+        'the Truckin Central mobile app, a US trucking operations platform, '
+        'from scratch and owned every release for four and a half years '
+        '(25+ App Store versions), staying on it through the company\'s '
+        'merger into DevNas.\n\n'
+        'I led a 3 to 4 person team at Emperor Soft and have delivered about '
+        '10 client and product apps across logistics, health, retail, fintech '
+        'and ride-hailing. I also build the backend: I am currently delivering '
+        'Mofeed end to end with Flutter and NestJS, and I work with Node.js, '
+        'Express, Next.js, PostgreSQL, MySQL, MongoDB and Supabase.\n\n'
         'I value maintainable architecture, practical testing, clear '
-        'communication, and delivering software end to end.',
+        'communication, and shipping software end to end. Outside client '
+        'work I run independent cyber threat intelligence research.',
     experiences: [
       ExperienceItem(
         organization: 'DevNas',
         role: 'Application Developer',
         period: 'Sep 2025 – Oct 2026',
         highlights: [
-          'Developed and maintained Flutter applications in the education sector.',
-          'Owned mobile architecture decisions, API integration, feature delivery, and releases.',
-          'Collaborated with backend engineers on integration issues and production debugging.',
-          'Mentored developers and participated in code reviews.',
-          'Continued as primary responsible mobile developer for Truckin Central through a company partnership.',
+          'Truckin Central merged into DevNas in Sep 2025; stayed the owner of the Truckin Central mobile app, responsible for its architecture, API integration and every release.',
+          'In parallel, delivered features and fixes for DevNas\'s education-sector Flutter app.',
+          'Reviewed code and mentored developers.',
         ],
       ),
       ExperienceItem(
@@ -50,18 +44,19 @@ abstract final class PortfolioData {
         role: 'Flutter Developer',
         period: 'Mar 2022 – Sep 2025',
         highlights: [
-          'Built and maintained transportation-focused mobile applications using Flutter.',
-          'Implemented application features, state management, API integrations, and release workflows.',
-          'Contributed to TollGuru routing/toll data integration with fuel-price inputs for trip-cost estimates.',
-          'Worked with backend colleagues to troubleshoot APIs and production issues.',
+          'Built the Truckin Central mobile app for iOS and Android from scratch: driver and load management, driver recruitment and document workflows.',
+          'Chose the architecture and state management, and built reusable components shared across the company\'s mobile apps.',
+          'Shipped every App Store and Google Play release through Azure DevOps and Git; 25+ iOS versions to date.',
+          'Built trip-cost estimation with the backend team, combining TollGuru routing and toll data with internal fuel-price data.',
         ],
       ),
       ExperienceItem(
         organization: 'Emperor Soft',
-        role: 'Team Leader',
-        period: '2020 – 2021',
+        role: 'Team Leader and Mobile Developer',
+        period: 'Jul 2020 – Jul 2021',
         highlights: [
-          'Led and mentored developers, coordinated technical delivery, reviewed code, and contributed to implementation.',
+          'Led a team of 3 to 4 developers delivering mobile and web apps for clients; planned work, reviewed code and built mobile features.',
+          'Led delivery of Bitaqaty, a prepaid-card platform for local traders with OCR and SMS-reader tools.',
         ],
       ),
       ExperienceItem(
@@ -69,29 +64,30 @@ abstract final class PortfolioData {
         role: 'Mobile Developer',
         period: '2019 – 2020',
         highlights: [
-          'Developed mobile applications using Flutter and native mobile technologies.',
+          'Built client apps in Flutter, Kotlin and Swift for transport, health, point-of-sale and retail clients.',
         ],
       ),
       ExperienceItem(
         organization: 'Freelance',
-        role: 'Full-Stack & Mobile Software Developer',
-        period: '2015 – Present · intermittent, alongside employment',
+        role: 'Mobile and Backend Developer',
+        period: '2018 – Present · project-based, alongside employment',
         highlights: [
-          'Built web, backend, and mobile software for independent and client projects.',
-          'Worked with Node.js, NestJS, PHP/Laravel, relational and NoSQL databases, and Flutter.',
-          'Handled technical planning, integrations, deployment, troubleshooting, and maintenance when required.',
+          'Mofeed (current): research participation platform. Building the Flutter apps, NestJS backend, web frontend and deployment.',
+          'VaxBuddy: child vaccination tracker. Built the Flutter app, Node.js backend and time-zone-aware reminder jobs; live on both stores.',
+          'For Emperor Soft, on demand: Target Car Jo, a Flutter ride-hailing and pickup-truck service with client, driver and admin apps; Click & Fix, an Android, iOS and dashboard service app.',
+          'Earlier client apps: Baqalaty (grocery platform, Kotlin), On The Road (service-provider marketplace, Kotlin), Daberni (Kotlin, Swift), Flycon (GPS tracker device and Android app).',
         ],
       ),
     ],
     projects: [
       ProjectItem(
         title: 'Mofeed',
-        category: 'Full-Stack + Mobile · Client project',
+        category: 'Mobile + Backend · Client project',
         description:
             'Research participation platform for discovering studies, answering questionnaires, and supporting researcher workflows.',
         contribution:
-            'Responsible for all technical implementation: frontend, NestJS backend, mobile applications, integrations, and deployment. Work remains under development and client review.',
-        technologies: ['NestJS', 'Web frontend', 'Flutter', 'REST APIs', 'Deployment'],
+            'Sole developer of the Flutter apps, NestJS backend, web frontend and deployment. In client review.',
+        technologies: ['Flutter', 'NestJS', 'Web frontend', 'REST APIs', 'Deployment'],
         status: 'In development',
       ),
       ProjectItem(
@@ -100,17 +96,17 @@ abstract final class PortfolioData {
         description:
             'Appointment scheduling and booking platform for service providers and customers.',
         contribution:
-            'Owner and sole developer. Built the application across product planning, frontend, backend integration, and testing. The repository includes Next.js, React, TypeScript, Supabase, Vitest, and Playwright.',
-        technologies: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Playwright'],
+            'Owner and sole developer. Built with Next.js, React, TypeScript and Supabase, tested with Vitest and Playwright.',
+        technologies: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Vitest', 'Playwright'],
         imageAsset: 'assets/projects/timmibook.png',
       ),
       ProjectItem(
         title: 'VaxBuddy',
-        category: 'Full-Stack + Mobile · Freelance healthcare project',
+        category: 'Mobile + Backend · Freelance healthcare project',
         description:
-            'Healthcare application supporting vaccination tracking and reminders.',
+            'Child vaccination tracker for Jordan, Saudi Arabia and Egypt. Live on the App Store and Google Play, 100+ installs, rated 5.0.',
         contribution:
-            'Worked on the mobile application, web frontend, and Node.js backend, including API integrations, reminder scheduling, deployment, and maintenance.',
+            'Built the Flutter app, Node.js backend, web frontend and time-zone-aware reminder jobs; deployed on a Linux VPS.',
         technologies: ['Flutter', 'Node.js', 'Web frontend', 'REST APIs', 'Scheduled jobs'],
         status: 'Published',
         liveUrl: 'https://vaxbuddy.com/',
@@ -123,7 +119,7 @@ abstract final class PortfolioData {
         description:
             'Ride-sharing and carpooling product developed through multiple versions.',
         contribution:
-            'Owned the product and extensively modified an existing CodeCanyon-based first version using Laravel and Firebase. Later developed a separate Node.js/Express backend using MySQL and Socket.IO; source remains private.',
+            'Own product. Customized a Laravel and Firebase first version, then built Mate v2 with a Node.js, Express, MySQL and Socket.IO backend for real-time trips. Source remains private.',
         technologies: ['Laravel', 'Firebase', 'Node.js', 'Express', 'MySQL', 'Socket.IO'],
         imageAsset: 'assets/projects/mate.png',
       ),
@@ -131,10 +127,11 @@ abstract final class PortfolioData {
         title: 'Truckin Central',
         category: 'Mobile · Professional team project',
         description:
-            'Production Flutter applications supporting transportation and trucking operations.',
+            'Production Flutter app for a US trucking operations platform: driver and load management, recruitment and document workflows.',
         contribution:
-            'Delivered mobile architecture, features, API integrations, release work, and contribution to TollGuru-based trip cost estimation in collaboration with the team.',
-        technologies: ['Flutter', 'Dart', 'REST APIs', 'State management'],
+            'Built the app from scratch and owned its architecture and every release from 2022 to Oct 2026 (25+ iOS versions), including a contribution to TollGuru-based trip-cost estimation with the backend team.',
+        technologies: ['Flutter', 'Dart', 'REST APIs', 'State management', 'Azure DevOps'],
+        appStoreUrl: 'https://apps.apple.com/app/id6443468920',
       ),
       ProjectItem(
         title: 'Sprigg',
@@ -182,16 +179,16 @@ abstract final class PortfolioData {
     ],
     skillCategories: [
       SkillCategory(
+        title: 'Mobile',
+        skills: ['Flutter', 'Dart', 'Bloc', 'Riverpod', 'Provider', 'GetX', 'Clean Architecture', 'Drift (SQLite)', 'Swift', 'SwiftUI', 'SwiftData', 'Kotlin'],
+      ),
+      SkillCategory(
         title: 'Backend & APIs',
         skills: ['Node.js', 'NestJS', 'Express', 'PHP', 'Laravel', 'REST APIs'],
       ),
       SkillCategory(
         title: 'Web frontend',
         skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'Flutter Web'],
-      ),
-      SkillCategory(
-        title: 'Mobile',
-        skills: ['Flutter', 'Dart', 'Swift', 'SwiftUI', 'Kotlin', 'Firebase'],
       ),
       SkillCategory(
         title: 'Databases & platforms',
@@ -211,7 +208,7 @@ abstract final class PortfolioData {
       ),
       SkillCategory(
         title: 'Mobile integrations',
-        skills: ['Push notifications', 'Maps / geolocation', 'Payment integrations', 'App Store', 'Google Play'],
+        skills: ['Firebase', 'Push notifications', 'Maps / geolocation', 'Payments', 'In-app purchases', 'Real-time (Socket.IO)', 'App Store', 'Google Play'],
       ),
       SkillCategory(
         title: 'Collaboration & leadership',

@@ -1,10 +1,10 @@
 # Seif Abuashour — Software Engineering Portfolio
 
-Personal Flutter Web portfolio for **Seif Abuashour**, Senior Software Engineer and Independent Cyber Threat Intelligence Researcher.
+Personal Flutter Web portfolio for **Seif Abuashour**, Senior Flutter Engineer.
 
 **Live site:** [https://saifaboashour.github.io/flutter-portfolio/](https://saifaboashour.github.io/flutter-portfolio/)
 
-**CV:** [Download PDF](https://saifaboashour.github.io/flutter-portfolio/cv/Seif_Abuashour_CV.pdf)
+**CV:** [Senior Flutter Engineer (PDF)](https://saifaboashour.github.io/flutter-portfolio/cv/Seif_Abuashour_CV.pdf) · [Full-Stack Engineer (PDF)](https://saifaboashour.github.io/flutter-portfolio/cv/Seif_Abuashour_Full_Stack_CV.pdf)
 
 **CTI research:** [Public research repository](https://github.com/saifaboashour/cti-research)
 
