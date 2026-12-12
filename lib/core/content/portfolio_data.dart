@@ -14,6 +14,12 @@ abstract final class PortfolioData {
     cvPublicPath: 'cv/Seif_Abuashour_CV.pdf',
     cvDownloadFileName: 'Seif_Abuashour_Senior_Flutter_Engineer.pdf',
     fullStackCvPublicPath: 'cv/Seif_Abuashour_Full_Stack_CV.pdf',
+    availability: 'Open to Senior Flutter and mobile roles, remote or in Amman.',
+    proofPoints: [
+      '7 years in mobile',
+      'Built Truckin Central from scratch · 25+ iOS releases',
+      'Led a 3 to 4 person team',
+    ],
     aboutSummary:
         'Senior Flutter Engineer with 7 years of mobile development. I built '
         'the Truckin Central mobile app, a US trucking operations platform, '
@@ -81,24 +87,14 @@ abstract final class PortfolioData {
     ],
     projects: [
       ProjectItem(
-        title: 'Mofeed',
-        category: 'Mobile + Backend · Client project',
+        title: 'Truckin Central',
+        category: 'Mobile · Professional team project',
         description:
-            'Research participation platform for discovering studies, answering questionnaires, and supporting researcher workflows.',
+            'Production Flutter app for a US trucking operations platform. It covers driver and load management, driver recruitment and document workflows on iOS and Android.',
         contribution:
-            'Sole developer of the Flutter apps, NestJS backend, web frontend and deployment. In client review.',
-        technologies: ['Flutter', 'NestJS', 'Web frontend', 'REST APIs', 'Deployment'],
-        status: 'In development',
-      ),
-      ProjectItem(
-        title: 'TimmiBook',
-        category: 'Full-Stack Web · Independent product',
-        description:
-            'Appointment scheduling and booking platform for service providers and customers.',
-        contribution:
-            'Owner and sole developer. Built with Next.js, React, TypeScript and Supabase, tested with Vitest and Playwright.',
-        technologies: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Vitest', 'Playwright'],
-        imageAsset: 'assets/projects/timmibook.png',
+            'Built the app from scratch and owned its architecture, state management and every release from 2022 to Oct 2026 (25+ iOS versions), staying on it through the company\'s merger into DevNas. Built reusable components shared across the company\'s apps, and contributed to TollGuru-based trip-cost estimation with the backend team.',
+        technologies: ['Flutter', 'Dart', 'REST APIs', 'State management', 'Azure DevOps'],
+        appStoreUrl: 'https://apps.apple.com/app/id6443468920',
       ),
       ProjectItem(
         title: 'VaxBuddy',
@@ -114,6 +110,38 @@ abstract final class PortfolioData {
         playStoreUrl: 'https://play.google.com/store/apps/details?id=com.elm4g0.vaxbuddy',
       ),
       ProjectItem(
+        title: 'Mofeed',
+        category: 'Mobile + Backend · Client project',
+        description:
+            'Research participation platform for discovering studies, answering questionnaires, and supporting researcher workflows.',
+        contribution:
+            'Sole developer of the Flutter apps, NestJS backend, web frontend and deployment. In client review.',
+        technologies: ['Flutter', 'NestJS', 'Web frontend', 'REST APIs', 'Deployment'],
+        status: 'In development',
+      ),
+      ProjectItem(
+        title: 'Taz',
+        category: 'Mobile · Open-source personal project',
+        description:
+            'Local-first task and habit tracker for iOS and Android, with a dark-first design.',
+        contribution:
+            'Implemented Flutter application screens and reusable components with a focus on simple daily workflows.',
+        technologies: ['Flutter', 'Dart', 'iOS', 'Android'],
+        status: 'In development',
+      ),
+      ProjectItem(
+        featured: false,
+        title: 'TimmiBook',
+        category: 'Full-Stack Web · Independent product',
+        description:
+            'Appointment scheduling and booking platform for service providers and customers.',
+        contribution:
+            'Owner and sole developer. Built with Next.js, React, TypeScript and Supabase, tested with Vitest and Playwright.',
+        technologies: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Vitest', 'Playwright'],
+        imageAsset: 'assets/projects/timmibook.png',
+      ),
+      ProjectItem(
+        featured: false,
         title: 'Mate',
         category: 'Backend + Mobile · Independent product',
         description:
@@ -124,16 +152,7 @@ abstract final class PortfolioData {
         imageAsset: 'assets/projects/mate.png',
       ),
       ProjectItem(
-        title: 'Truckin Central',
-        category: 'Mobile · Professional team project',
-        description:
-            'Production Flutter app for a US trucking operations platform: driver and load management, recruitment and document workflows.',
-        contribution:
-            'Built the app from scratch and owned its architecture and every release from 2022 to Oct 2026 (25+ iOS versions), including a contribution to TollGuru-based trip-cost estimation with the backend team.',
-        technologies: ['Flutter', 'Dart', 'REST APIs', 'State management', 'Azure DevOps'],
-        appStoreUrl: 'https://apps.apple.com/app/id6443468920',
-      ),
-      ProjectItem(
+        featured: false,
         title: 'Sprigg',
         category: 'Native iOS · Independent finance product',
         description:
@@ -145,6 +164,7 @@ abstract final class PortfolioData {
         status: 'In development',
       ),
       ProjectItem(
+        featured: false,
         title: 'Wolf CEO',
         category: 'Native iOS · Independent product',
         description:
@@ -155,17 +175,7 @@ abstract final class PortfolioData {
         status: 'TestFlight',
       ),
       ProjectItem(
-        title: 'Taz',
-        category: 'Mobile · Open-source personal project',
-        description:
-            'Local-first task and habit tracker for iOS and Android, with a dark-first design.',
-        contribution:
-            'Implemented Flutter application screens and reusable components with a focus on simple daily workflows.',
-        technologies: ['Flutter', 'Dart', 'iOS', 'Android'],
-        status: 'In development',
-        repoUrl: 'https://github.com/saifaboashour/taz',
-      ),
-      ProjectItem(
+        featured: false,
         title: 'Flutter Portfolio',
         category: 'Web · Open-source personal project',
         description:
@@ -179,40 +189,20 @@ abstract final class PortfolioData {
     ],
     skillCategories: [
       SkillCategory(
-        title: 'Mobile',
-        skills: ['Flutter', 'Dart', 'Bloc', 'Riverpod', 'Provider', 'GetX', 'Clean Architecture', 'Drift (SQLite)', 'Swift', 'SwiftUI', 'SwiftData', 'Kotlin'],
-      ),
-      SkillCategory(
-        title: 'Backend & APIs',
-        skills: ['Node.js', 'NestJS', 'Express', 'PHP', 'Laravel', 'REST APIs'],
-      ),
-      SkillCategory(
-        title: 'Web frontend',
-        skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'Flutter Web'],
-      ),
-      SkillCategory(
-        title: 'Databases & platforms',
-        skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Firestore', 'SQLite', 'Supabase'],
-      ),
-      SkillCategory(
-        title: 'Infrastructure & delivery',
-        skills: ['Docker', 'Docker Compose', 'Linux / VPS', 'Nginx', 'Apache', 'PM2', 'Git', 'CI/CD', 'Azure DevOps', 'GitHub Actions', 'AWS'],
+        title: 'Flutter & mobile',
+        skills: ['Flutter', 'Dart', 'Bloc', 'Riverpod', 'Provider', 'Drift (SQLite)', 'Firebase', 'Push notifications', 'Maps / geolocation', 'In-app purchases', 'App Store & Google Play releases', 'Swift / SwiftUI', 'Kotlin'],
       ),
       SkillCategory(
         title: 'Architecture & quality',
-        skills: ['Clean Architecture', 'State management', 'Unit testing', 'Widget testing', 'Integration / E2E testing', 'Code review', 'Debugging', 'Documentation'],
+        skills: ['Clean Architecture', 'State management', 'Reusable component libraries', 'Unit & widget testing', 'Integration / E2E testing', 'Code review', 'Mentoring'],
       ),
       SkillCategory(
-        title: 'Cybersecurity & CTI practice',
-        skills: ['Cyber Threat Intelligence', 'OSINT', 'MISP', 'n8n automation', 'IOC enrichment', 'Docker labs', 'Reverse engineering', 'Security testing'],
+        title: 'Backend & data',
+        skills: ['NestJS', 'Node.js', 'Express', 'REST APIs', 'Socket.IO', 'PostgreSQL', 'MySQL', 'MongoDB', 'Supabase', 'Next.js', 'TypeScript'],
       ),
       SkillCategory(
-        title: 'Mobile integrations',
-        skills: ['Firebase', 'Push notifications', 'Maps / geolocation', 'Payments', 'In-app purchases', 'Real-time (Socket.IO)', 'App Store', 'Google Play'],
-      ),
-      SkillCategory(
-        title: 'Collaboration & leadership',
-        skills: ['Technical ownership', 'Mentoring', 'Cross-functional teamwork', 'Product delivery'],
+        title: 'Delivery',
+        skills: ['Git', 'CI/CD', 'Azure DevOps', 'GitHub Actions', 'Docker', 'Linux / VPS', 'Nginx'],
       ),
     ],
   );

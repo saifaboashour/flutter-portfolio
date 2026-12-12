@@ -28,7 +28,7 @@ class SectionHeader extends StatelessWidget {
               indexLabel,
               style: textTheme.labelLarge?.copyWith(
                 color: AppColors.emerald,
-                fontFamily: 'monospace',
+                fontFamily: 'JetBrainsMono',
                 letterSpacing: 1,
               ),
             ),

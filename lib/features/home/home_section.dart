@@ -37,7 +37,7 @@ class HomeSection extends StatelessWidget {
   Future<void> _emailMe(BuildContext context) async {
     final opened = await ExternalNavigator.openMailto(
       profile.email,
-      subject: 'Project inquiry / technical partnership',
+      subject: 'Senior Flutter Engineer role',
     );
     if (!context.mounted) return;
     if (!opened) {
@@ -72,13 +72,16 @@ class HomeSection extends StatelessWidget {
                 const Center(child: _ProfileAvatar(size: 112)),
                 const SizedBox(height: AppSpacing.lg),
               ],
-              const CodeDecorations(),
-              const SizedBox(height: AppSpacing.xl),
+              // Decorative snippet only on wide layouts; on phones it pushes the CTAs down.
+              if (sideBySide) ...[
+                const CodeDecorations(),
+                const SizedBox(height: AppSpacing.xl),
+              ],
               Text(
                 "Hi, I'm",
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.emerald,
-                  fontFamily: 'monospace',
+                  fontFamily: 'JetBrainsMono',
                 ),
               ),
               const SizedBox(height: AppSpacing.sm),
@@ -96,7 +99,7 @@ class HomeSection extends StatelessWidget {
                           ? textTheme.titleMedium
                           : textTheme.headlineMedium)
                       ?.copyWith(
-                    fontFamily: 'monospace',
+                    fontFamily: 'JetBrainsMono',
                     fontWeight: FontWeight.w500,
                     height: 1.45,
                   ),
@@ -148,50 +151,67 @@ class HomeSection extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.lg),
-              Text(
-                'Available for independent software development projects and technical partnerships.',
-                style: textTheme.bodyLarge?.copyWith(color: AppColors.emerald),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              const Text('Mobile apps, web platforms, backend systems, automation, and software maintenance.'),
+              if (profile.proofPoints.isNotEmpty) ...[
+                const SizedBox(height: AppSpacing.lg),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    for (final point in profile.proofPoints)
+                      _ProofPill(label: point),
+                  ],
+                ),
+              ],
+              if (profile.availability != null) ...[
+                const SizedBox(height: AppSpacing.lg),
+                Text(
+                  profile.availability!,
+                  style: textTheme.bodyLarge?.copyWith(
+                    color: AppColors.emerald,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
               const SizedBox(height: AppSpacing.xl),
               Wrap(
                 spacing: AppSpacing.md,
                 runSpacing: AppSpacing.md,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   FilledButton.icon(
-                    onPressed: () => _emailMe(context),
-                    icon: const Icon(Icons.mail_outline, size: 20),
-                    label: const Text('Discuss Your Project'),
+                    onPressed: profile.hasCv
+                        ? () => _downloadCv(context, profile.cvPublicPath)
+                        : null,
+                    icon: const Icon(Icons.download_outlined, size: 20),
+                    label: const Text('Download CV'),
                   ),
                   OutlinedButton.icon(
                     onPressed: onViewProjects,
                     icon: const Icon(Icons.apps_outlined, size: 20),
                     label: const Text('View Projects'),
                   ),
-                  PopupMenuButton<String>(
-                    tooltip: 'Download a targeted CV',
-                    enabled: profile.hasCv ||
-                        profile.fullStackCvPublicPath != null ||
-                        profile.cyberCvPublicPath != null,
-                    onSelected: (path) => _downloadCv(context, path),
-                    itemBuilder: (context) => [
-                      if (profile.cvPublicPath != null)
-                        PopupMenuItem(value: profile.cvPublicPath!, child: const Text('Senior Flutter Engineer CV (PDF)')),
-                      if (profile.fullStackCvPublicPath != null)
-                        PopupMenuItem(value: profile.fullStackCvPublicPath!, child: const Text('Full-Stack Engineer CV (PDF)')),
-                      if (profile.cyberCvPublicPath != null)
-                        PopupMenuItem(value: profile.cyberCvPublicPath!, child: const Text('Cybersecurity CV (PDF)')),
-                    ],
-                    child: const Chip(
-                      avatar: Icon(Icons.download_outlined, size: 20),
-                      label: Text('Download CV'),
-                    ),
+                  OutlinedButton.icon(
+                    onPressed: () => _emailMe(context),
+                    icon: const Icon(Icons.mail_outline, size: 20),
+                    label: const Text('Email Me'),
                   ),
                 ],
               ),
-
+              if (profile.fullStackCvPublicPath != null) ...[
+                const SizedBox(height: AppSpacing.sm),
+                TextButton(
+                  onPressed: () =>
+                      _downloadCv(context, profile.fullStackCvPublicPath),
+                  style: TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    foregroundColor: AppColors.mutedText,
+                  ),
+                  child: const Text(
+                    'Hiring for a role with backend? Full-Stack CV (PDF)',
+                    style: TextStyle(decoration: TextDecoration.underline),
+                  ),
+                ),
+              ],
             ],
               );
               if (!sideBySide) return intro;
@@ -225,18 +245,57 @@ class _ProfileAvatar extends StatelessWidget {
     padding: const EdgeInsets.all(3),
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      border: Border.all(color: AppColors.emerald.withValues(alpha: 0.65)),
+      border: Border.all(color: AppColors.emerald, width: 2),
     ),
     child: ClipOval(
-      child: Image.network(
+      // Scaled slightly so the purple ring baked into the avatar image is cropped.
+      child: Transform.scale(
+        scale: 1.14,
+        child: Image.network(
         'https://avatars.githubusercontent.com/u/21100664?v=4',
         fit: BoxFit.cover,
-        semanticLabel: 'Illustrated profile avatar',
+        semanticLabel: 'Seif Abuashour',
         errorBuilder: (context, error, stackTrace) => const ColoredBox(
           color: AppColors.charcoal,
           child: Icon(Icons.person_outline, color: AppColors.emerald, size: 48),
         ),
       ),
+      ),
+    ),
+  );
+}
+
+class _ProofPill extends StatelessWidget {
+  const _ProofPill({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.md,
+      vertical: AppSpacing.xs + 2,
+    ),
+    decoration: BoxDecoration(
+      color: AppColors.emerald.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(99),
+      border: Border.all(color: AppColors.emerald.withValues(alpha: 0.45)),
+    ),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.check_circle_outline, size: 16, color: AppColors.emerald),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: AppColors.offWhite,
+                  fontWeight: FontWeight.w500,
+                ),
+          ),
+        ),
+      ],
     ),
   );
 }

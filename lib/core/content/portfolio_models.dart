@@ -29,7 +29,11 @@ class ProjectItem {
     this.playStoreUrl,
     this.liveUrl,
     this.repoUrl,
+    this.featured = true,
   });
+
+  /// Featured projects get a full card; the rest go in a compact "Other work" list.
+  final bool featured;
 
   final String title;
   final String category;
@@ -78,7 +82,15 @@ class PortfolioProfile {
     this.cvDownloadFileName,
     this.fullStackCvPublicPath,
     this.cyberCvPublicPath,
+    this.availability,
+    this.proofPoints = const [],
   });
+
+  /// Short job-search availability line shown in the hero.
+  final String? availability;
+
+  /// Verified proof points shown under the hero title.
+  final List<String> proofPoints;
 
   final String name;
   final String title;

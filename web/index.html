@@ -59,8 +59,81 @@
 
   <title>Seif Abuashour | Senior Flutter Engineer</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; background: #1B211D; color: #F2F4F3; }
+    #static-site { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    #splash { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+    #splash h1 { font-size: clamp(32px, 6vw, 56px); margin: 0 0 8px; letter-spacing: -0.5px; }
+    #splash p { margin: 4px 0; color: #B8C0BC; font-size: 18px; }
+    #splash .role { color: #18AD68; font-weight: 600; font-size: 20px; }
+    #splash .loader { width: 36px; height: 36px; margin-top: 28px; border: 3px solid #3A423E; border-top-color: #18AD68; border-radius: 50%; animation: spin 0.9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { #splash .loader { animation: none; } }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Seif Abuashour",
+    "jobTitle": "Senior Flutter Engineer",
+    "url": "https://saifaboashour.github.io/flutter-portfolio/",
+    "image": "https://avatars.githubusercontent.com/u/21100664?v=4",
+    "address": { "@type": "PostalAddress", "addressLocality": "Amman", "addressCountry": "JO" },
+    "knowsAbout": ["Flutter", "Dart", "iOS", "Android", "Mobile architecture", "NestJS", "Node.js"],
+    "sameAs": [
+      "https://github.com/saifaboashour",
+      "https://www.linkedin.com/in/seif-abuashour-4632aa163/"
+    ]
+  }
+  </script>
 </head>
 <body>
+  <!-- Static content: shown as a splash while Flutter loads, and readable by
+       search engines and link previews. Removed on Flutter's first frame. -->
+  <div id="static-site">
+    <div id="splash" aria-hidden="true">
+      <h1>Seif Abuashour</h1>
+      <p class="role">Senior Flutter Engineer</p>
+      <p>Mobile architecture · iOS &amp; Android · NestJS backend · Amman, Jordan</p>
+      <div class="loader"></div>
+    </div>
+    <main class="visually-hidden">
+      <h1>Seif Abuashour, Senior Flutter Engineer</h1>
+      <p>Senior Flutter Engineer with 7 years of mobile development, based in Amman, Jordan. Open to Senior Flutter and mobile roles, remote or in Amman.</p>
+      <p>Built the Truckin Central mobile app, a US trucking operations platform, from scratch and owned every release for four and a half years (25+ App Store versions). Led a 3 to 4 person team at Emperor Soft. Builds backends with NestJS and Node.js.</p>
+      <h2>Featured projects</h2>
+      <ul>
+        <li>Truckin Central: production Flutter app for US trucking operations (iOS and Android).</li>
+        <li>VaxBuddy: child vaccination tracker, Flutter app and Node.js backend, live on the App Store and Google Play.</li>
+        <li>Mofeed: research participation platform, Flutter apps and NestJS backend.</li>
+        <li>Taz: local-first task and habit tracker in Flutter.</li>
+      </ul>
+      <h2>Experience</h2>
+      <ul>
+        <li>DevNas, Application Developer, Sep 2025 to Oct 2026</li>
+        <li>Truckin Central, Flutter Developer, Mar 2022 to Sep 2025</li>
+        <li>Emperor Soft, Team Leader and Mobile Developer, Jul 2020 to Jul 2021</li>
+        <li>Fz3a, Mobile Developer, 2019 to 2020</li>
+      </ul>
+      <p>
+        <a href="cv/Seif_Abuashour_CV.pdf">Senior Flutter Engineer CV (PDF)</a> ·
+        <a href="cv/Seif_Abuashour_Full_Stack_CV.pdf">Full-Stack Engineer CV (PDF)</a> ·
+        <a href="https://github.com/saifaboashour">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/seif-abuashour-4632aa163/">LinkedIn</a> ·
+        <a href="mailto:saifaboashour98@gmail.com">saifaboashour98@gmail.com</a>
+      </p>
+    </main>
+  </div>
+  <noscript>
+    <p style="padding:24px;font-family:sans-serif">This portfolio needs JavaScript. CV: <a style="color:#18AD68" href="cv/Seif_Abuashour_CV.pdf">Senior Flutter Engineer CV (PDF)</a></p>
+  </noscript>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('static-site');
+      if (el) el.remove();
+    });
+  </script>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

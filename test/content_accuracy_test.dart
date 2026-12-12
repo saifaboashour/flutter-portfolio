@@ -58,7 +58,7 @@ void main() {
 
     final truckin =
         profile.projects.firstWhere((p) => p.title == 'Truckin Central');
-    expect(truckin.contribution!.toLowerCase(), contains('contribution'));
+    expect(truckin.contribution!.toLowerCase(), contains('contributed to'));
     expect(truckin.category.toLowerCase(), contains('team'));
 
     final vax = profile.projects.firstWhere((p) => p.title == 'VaxBuddy');

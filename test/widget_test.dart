@@ -20,7 +20,9 @@ void main() {
     expect(find.text(profile.name), findsWidgets);
     expect(find.textContaining('Senior Flutter Engineer'), findsWidgets);
     expect(find.text('View Projects'), findsOneWidget);
-    expect(find.text('Discuss Your Project'), findsOneWidget);
+    expect(find.text('Email Me'), findsWidgets);
+    expect(find.textContaining('Open to Senior Flutter'), findsWidgets);
+    expect(find.textContaining('independent software development projects'), findsNothing);
     expect(find.text('Download CV'), findsOneWidget);
     expect(find.text('About'), findsWidgets);
     expect(find.text('Experience'), findsWidgets);
@@ -46,7 +48,7 @@ void main() {
     expect(find.text('Connect on LinkedIn'), findsOneWidget);
   });
 
-  testWidgets('Download CV menu exposes the two targeted PDFs', (tester) async {
+  testWidgets('Download CV downloads the Senior Flutter CV; Full-Stack CV is a secondary link', (tester) async {
     final launched = <Uri>[];
     ExternalNavigator.launch = (uri, {bool preferDownload = false}) async {
       launched.add(uri);
@@ -58,14 +60,17 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Download CV'));
     await tester.pumpAndSettle();
-    expect(find.text('Senior Flutter Engineer CV (PDF)'), findsOneWidget);
-    expect(find.text('Full-Stack Engineer CV (PDF)'), findsOneWidget);
-    expect(find.text('Cybersecurity CV (PDF)'), findsNothing);
-    await tester.tap(find.text('Senior Flutter Engineer CV (PDF)'));
-    await tester.pumpAndSettle();
     expect(launched.last.path, contains('Seif_Abuashour_CV.pdf'));
+    final fullStack = find.textContaining('Full-Stack CV (PDF)');
+    expect(fullStack, findsOneWidget);
+    await tester.ensureVisible(fullStack);
+    await tester.pumpAndSettle();
+    await tester.tap(fullStack);
+    await tester.pumpAndSettle();
+    expect(launched.last.path, contains('Seif_Abuashour_Full_Stack_CV.pdf'));
+    expect(find.text('Cybersecurity CV (PDF)'), findsNothing);
   });
-  testWidgets('Discuss Your Project opens mailto for the profile email', (tester) async {
+  testWidgets('Email Me opens mailto for the profile email', (tester) async {
     final launched = <Uri>[];
     ExternalNavigator.launch = (uri, {bool preferDownload = false}) async {
       launched.add(uri);
@@ -75,19 +80,19 @@ void main() {
     await tester.pumpWidget(const PortfolioApp());
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Discuss Your Project'));
+    await tester.ensureVisible(find.text('Email Me').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Discuss Your Project'));
+    await tester.tap(find.text('Email Me').first);
     await tester.pumpAndSettle();
 
     expect(launched, isNotEmpty);
     expect(launched.last.scheme, 'mailto');
     expect(launched.last.path, PortfolioData.profile.email);
     expect(launched.last.queryParameters['subject'],
-        'Project inquiry / technical partnership');
+        'Senior Flutter Engineer role');
   });
 
-  testWidgets('Send Project Inquiry and GitHub use expected destinations', (tester) async {
+  testWidgets('Email Me and GitHub use expected destinations', (tester) async {
     final launched = <Uri>[];
     ExternalNavigator.launch = (uri, {bool preferDownload = false}) async {
       launched.add(uri);
@@ -105,9 +110,9 @@ void main() {
     );
     await tester.pump();
 
-    await tester.ensureVisible(find.text('Send Project Inquiry'));
+    await tester.ensureVisible(find.text('Email Me'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Send Project Inquiry'));
+    await tester.tap(find.text('Email Me'));
     await tester.pump();
     expect(launched.last.scheme, 'mailto');
     expect(launched.last.path, 'saifaboashour98@gmail.com');
@@ -178,7 +183,7 @@ void main() {
       isNotNull,
     );
     expect(
-      find.text('Featured work with clear contribution scope.'),
+      find.text('Featured work, production apps first.'),
       findsOneWidget,
     );
   });

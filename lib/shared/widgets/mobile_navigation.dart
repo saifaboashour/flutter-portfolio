@@ -77,39 +77,6 @@ class MobileTopBar extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(
-              height: 48,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                itemCount: PortfolioSection.values.length,
-                separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.sm),
-                itemBuilder: (context, index) {
-                  final section = PortfolioSection.values[index];
-                  final selected = section == activeSection;
-                  return FilterChip(
-                    selected: selected,
-                    showCheckmark: false,
-                    label: Text(section.label),
-                    avatar: Icon(
-                      section.icon,
-                      size: 16,
-                      color: selected ? AppColors.charcoal : AppColors.mutedText,
-                    ),
-                    selectedColor: AppColors.emerald,
-                    labelStyle: TextStyle(
-                      color: selected ? AppColors.charcoal : AppColors.offWhite,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12,
-                    ),
-                    onSelected: (_) => onSelect(section),
-                    visualDensity: VisualDensity.compact,
-                    materialTapTargetSize: MaterialTapTargetSize.padded,
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: AppSpacing.sm),
             const Divider(height: 1),
           ],
         ),

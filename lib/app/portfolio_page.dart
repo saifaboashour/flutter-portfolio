@@ -106,7 +106,7 @@ class PortfolioPageState extends State<PortfolioPage> {
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(
-            compact ? AppSpacing.sm : AppSpacing.shellPadding,
+            compact ? 0 : AppSpacing.shellPadding,
           ),
           child: compact ? _buildCompact() : _buildDesktop(),
         ),
@@ -140,24 +140,17 @@ class PortfolioPageState extends State<PortfolioPage> {
   }
 
   Widget _buildCompact() {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.outline),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(14),
-        child: Column(
-          children: [
-            MobileTopBar(
-              monogram: _profile.monogram,
-              activeSection: _activeSection,
-              onSelect: scrollToSection,
-            ),
-            Expanded(child: _buildScrollContent()),
-          ],
-        ),
+    return ColoredBox(
+      color: AppColors.surface,
+      child: Column(
+        children: [
+          MobileTopBar(
+            monogram: _profile.monogram,
+            activeSection: _activeSection,
+            onSelect: scrollToSection,
+          ),
+          Expanded(child: _buildScrollContent()),
+        ],
       ),
     );
   }
@@ -202,14 +195,14 @@ class PortfolioPageState extends State<PortfolioPage> {
                       child: ProjectsSection(projects: _profile.projects),
                     ),
                     SectionBlock(
-                      sectionKey: _sectionKeys[PortfolioSection.cybersecurity]!,
-                      child: const CybersecuritySection(),
-                    ),
-                    SectionBlock(
                       sectionKey: _sectionKeys[PortfolioSection.skills]!,
                       child: SkillsSection(
                         categories: _profile.skillCategories,
                       ),
+                    ),
+                    SectionBlock(
+                      sectionKey: _sectionKeys[PortfolioSection.cybersecurity]!,
+                      child: const CybersecuritySection(),
                     ),
                     SectionBlock(
                       sectionKey: _sectionKeys[PortfolioSection.contact]!,

@@ -5,8 +5,8 @@ enum PortfolioSection {
   about,
   experience,
   projects,
-  cybersecurity,
   skills,
+  cybersecurity,
   contact,
 }
 
@@ -16,7 +16,7 @@ extension PortfolioSectionX on PortfolioSection {
         PortfolioSection.about => 'About',
         PortfolioSection.experience => 'Experience',
         PortfolioSection.projects => 'Projects',
-        PortfolioSection.cybersecurity => 'Cybersecurity',
+        PortfolioSection.cybersecurity => 'Research',
         PortfolioSection.skills => 'Skills',
         PortfolioSection.contact => 'Contact',
       };

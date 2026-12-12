@@ -16,7 +16,7 @@ class SkillsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SectionHeader(
-          indexLabel: '05.',
+          indexLabel: '04.',
           title: 'Skills',
           subtitle: 'Tools and practices used across delivery work.',
         ),

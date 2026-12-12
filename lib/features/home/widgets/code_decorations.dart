@@ -9,7 +9,7 @@ class CodeDecorations extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = Theme.of(context).textTheme.bodyMedium?.copyWith(
-          fontFamily: 'monospace',
+          fontFamily: 'JetBrainsMono',
           fontSize: 13,
           height: 1.55,
         );
@@ -21,7 +21,7 @@ class CodeDecorations extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '// engineering_portfolio.ts',
+              '// portfolio.dart',
               style: base?.copyWith(color: AppColors.mutedText),
             ),
             const SizedBox(height: 4),
@@ -30,15 +30,27 @@ class CodeDecorations extends StatelessWidget {
                 style: base,
                 children: const [
                   TextSpan(
-                    text: 'async ',
+                    text: 'Future',
                     style: TextStyle(color: AppColors.emerald),
+                  ),
+                  TextSpan(
+                    text: '<App> ',
+                    style: TextStyle(color: AppColors.mutedText),
                   ),
                   TextSpan(
                     text: 'build',
                     style: TextStyle(color: AppColors.offWhite),
                   ),
                   TextSpan(
-                    text: 'Product() {',
+                    text: '() ',
+                    style: TextStyle(color: AppColors.mutedText),
+                  ),
+                  TextSpan(
+                    text: 'async',
+                    style: TextStyle(color: AppColors.emerald),
+                  ),
+                  TextSpan(
+                    text: ' {',
                     style: TextStyle(color: AppColors.mutedText),
                   ),
                 ],
@@ -50,16 +62,24 @@ class CodeDecorations extends StatelessWidget {
                 children: const [
                   TextSpan(text: '  '),
                   TextSpan(
-                    text: 'return',
+                    text: 'return ',
                     style: TextStyle(color: AppColors.offWhite),
                   ),
                   TextSpan(
-                    text: '(',
+                    text: 'ship',
+                    style: TextStyle(color: AppColors.emerald),
+                  ),
+                  TextSpan(
+                    text: '(tested: ',
                     style: TextStyle(color: AppColors.mutedText),
                   ),
                   TextSpan(
-                    text: 'ship()',
+                    text: 'true',
                     style: TextStyle(color: AppColors.emerald),
+                  ),
+                  TextSpan(
+                    text: ')',
+                    style: TextStyle(color: AppColors.mutedText),
                   ),
                   TextSpan(
                     text: ';',

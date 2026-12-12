@@ -26,7 +26,7 @@ class ContactSection extends StatelessWidget {
   Future<void> _emailMe(BuildContext context) async {
     final opened = await ExternalNavigator.openMailto(
       profile.email,
-      subject: 'Project inquiry / technical partnership',
+      subject: 'Senior Flutter Engineer role',
     );
     if (!context.mounted) return;
     if (!opened) {
@@ -70,9 +70,9 @@ class ContactSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SectionHeader(
-          indexLabel: '05.',
+          indexLabel: '06.',
           title: 'Contact',
-          subtitle: 'Available for independent projects, technical partnerships, and professional opportunities.',
+          subtitle: 'Open to Senior Flutter and mobile roles, remote or in Amman.',
         ),
         const SizedBox(height: AppSpacing.lg),
         Container(
@@ -94,15 +94,14 @@ class ContactSection extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Let's discuss your project.",
+                "Hiring for a Flutter role? Let's talk.",
                 style: textTheme.headlineMedium,
               ),
               const SizedBox(height: AppSpacing.md),
               Text(
-                'Whether you are launching a product, improving an existing system, '
-                'or looking for a reliable engineering partner, I can help with '
-                'mobile apps, web platforms, backend APIs, automation, and maintenance. '
-                'Share your project goals, current stage, and expected timeline so we can discuss the next steps.',
+                'I am looking for a Senior Flutter or mobile engineering role where I can '
+                'own app architecture and releases end to end. I am based in Amman, '
+                'Jordan and have worked remotely with a US team since 2022.',
                 style: textTheme.bodyLarge?.copyWith(
                   color: AppColors.mutedText,
                 ),
@@ -112,7 +111,7 @@ class ContactSection extends StatelessWidget {
                 profile.email,
                 style: textTheme.titleLarge?.copyWith(
                   color: AppColors.emerald,
-                  fontFamily: 'monospace',
+                  fontFamily: 'JetBrainsMono',
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -126,7 +125,7 @@ class ContactSection extends StatelessWidget {
                     child: FilledButton.icon(
                       onPressed: () => _emailMe(context),
                       icon: const Icon(Icons.mail_outline, size: 20),
-                      label: const Text('Send Project Inquiry'),
+                      label: const Text('Email Me'),
                     ),
                   ),
                   Semantics(
