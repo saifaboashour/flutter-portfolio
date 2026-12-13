@@ -95,6 +95,7 @@ abstract final class PortfolioData {
             'Built the app from scratch and owned its architecture, state management and every release from 2022 to Oct 2026 (25+ iOS versions), staying on it through the company\'s merger into DevNas. Built reusable components shared across the company\'s apps, and contributed to TollGuru-based trip-cost estimation with the backend team.',
         technologies: ['Flutter', 'Dart', 'REST APIs', 'State management', 'Azure DevOps'],
         appStoreUrl: 'https://apps.apple.com/app/id6443468920',
+        imageAsset: 'assets/projects/truckin_central.png',
       ),
       ProjectItem(
         title: 'VaxBuddy',
@@ -108,6 +109,7 @@ abstract final class PortfolioData {
         liveUrl: 'https://vaxbuddy.com/',
         appStoreUrl: 'https://apps.apple.com/jo/app/vaxbuddy/id6758889655',
         playStoreUrl: 'https://play.google.com/store/apps/details?id=com.elm4g0.vaxbuddy',
+        imageAsset: 'assets/projects/vaxbuddy.png',
       ),
       ProjectItem(
         title: 'Mofeed',
