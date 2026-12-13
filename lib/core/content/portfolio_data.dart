@@ -62,7 +62,6 @@ abstract final class PortfolioData {
         period: 'Jul 2020 – Jul 2021',
         highlights: [
           'Led a team of 3 to 4 developers delivering mobile and web apps for clients; planned work, reviewed code and built mobile features.',
-          'Led delivery of Bitaqaty, a prepaid-card platform for local traders with OCR and SMS-reader tools.',
         ],
       ),
       ExperienceItem(
@@ -81,6 +80,7 @@ abstract final class PortfolioData {
           'Mofeed (current): research participation platform. Building the Flutter apps, NestJS backend, web frontend and deployment.',
           'VaxBuddy: child vaccination tracker. Built the Flutter app, Node.js backend and time-zone-aware reminder jobs; live on both stores.',
           'For Emperor Soft, on demand: Target Car Jo, a Flutter ride-hailing and pickup-truck service with client, driver and admin apps; Click & Fix, an Android, iOS and dashboard service app.',
+          'Bitaqaty (2021 – 2024): prepaid-card platform for local traders, with OCR and SMS-reader tools.',
           'Earlier client apps: Baqalaty (grocery platform, Kotlin), On The Road (service-provider marketplace, Kotlin), Daberni (Kotlin, Swift), Flycon (GPS tracker device and Android app).',
         ],
       ),
